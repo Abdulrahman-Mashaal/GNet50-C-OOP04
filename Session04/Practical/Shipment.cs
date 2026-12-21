@@ -1,6 +1,12 @@
 namespace Session04.Practical
 {
-    public class Shipment
+    // abstract class -> the general idea of a shipment, not a real shipment type.
+    // It cannot be instantiated directly:
+    // Shipment s = new Shipment("SH001");   // compile error CS0144
+    // Only child classes (Standard / Express / International ...) create objects,
+    // and they all inherit the shared data and validation rules below.
+    // A Shipment reference can still point to any child object (DeliveryCenter, DeliveryHelper)
+    public abstract class Shipment
     {
         #region Private Fields
         private string _trackingCode;
@@ -12,14 +18,17 @@ namespace Session04.Practical
 
         #region Constructors
 
+        // protected -> an abstract class is never created with "new",
+        // so its constructors are only called by child classes through base(...)
+
         // Constructor 1: tracking code only, everything else gets default values
-        public Shipment(string trackingCode)
+        protected Shipment(string trackingCode)
             : this(trackingCode, "Unknown", 1, 50, new DeliveryAddress("Unknown", "Unknown", 0))
         {
         }
 
         // Constructor 2: all data
-        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+        protected Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
         {
             // Start from valid defaults, so if an argument is invalid
             // the setter keeps this default and the object stays valid
