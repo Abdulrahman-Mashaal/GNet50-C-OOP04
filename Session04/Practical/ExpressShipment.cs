@@ -1,7 +1,8 @@
 namespace Session04.Practical
 {
     // Express shipment: adds an extra fee to the estimated cost
-    public class ExpressShipment : Shipment
+    // Inherits from the abstract Shipment class and implements the ITrackable interface
+    public class ExpressShipment : Shipment, ITrackable
     {
         #region Private Fields
         private decimal _extraFee;
@@ -55,6 +56,12 @@ namespace Session04.Practical
             Console.WriteLine($"Tracking Code : {TrackingCode}");
             Console.WriteLine($"Extra Fee     : {ExtraFee} EGP");
             Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+        }
+
+        // Implements ITrackable: an express shipment is already on its way
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Out for Delivery.";
         }
 
         #endregion

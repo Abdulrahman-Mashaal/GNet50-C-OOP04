@@ -1,7 +1,9 @@
 namespace Session04.Practical
 {
     // Standard shipment: no additional properties, implements its own cost and output
-    public class StandardShipment : Shipment
+    // Inherits from the abstract Shipment class (only one base class is allowed)
+    // and implements the ITrackable interface (a class can implement many interfaces)
+    public class StandardShipment : Shipment, ITrackable
     {
         #region Constructors
 
@@ -38,6 +40,12 @@ namespace Session04.Practical
             Console.WriteLine($"Tracking Code : {TrackingCode}");
             Console.WriteLine($"Description   : {Description}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+        }
+
+        // Implements ITrackable: a standard shipment is ready and waiting to be picked up
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Ready.";
         }
 
         #endregion

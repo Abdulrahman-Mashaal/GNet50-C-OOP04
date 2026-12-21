@@ -3,7 +3,7 @@ namespace Session04.Practical
     // Completed shipment: the delivery is finished, so this type is final.
     // sealed class -> it can inherit from Shipment, but no class can inherit from it:
     // class ArchivedShipment : CompletedShipment { }   // compile error CS0509
-    public sealed class CompletedShipment : Shipment
+    public sealed class CompletedShipment : Shipment, ITrackable
     {
         #region Constructors
 
@@ -40,6 +40,12 @@ namespace Session04.Practical
             Console.WriteLine($"Tracking Code : {TrackingCode}");
             Console.WriteLine($"Description   : {Description}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+        }
+
+        // Implements ITrackable: a completed shipment has always been delivered
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} has been Delivered.";
         }
 
         #endregion
