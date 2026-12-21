@@ -1,6 +1,6 @@
 namespace Session04.Practical
 {
-    // Standard shipment: no additional properties, uses the base cost formula
+    // Standard shipment: no additional properties, implements its own cost and output
     public class StandardShipment : Shipment
     {
         #region Constructors
@@ -15,6 +15,12 @@ namespace Session04.Practical
 
         #region Properties
 
+        // Implements the abstract property: DeliveryFee + (Weight × 5)
+        public override decimal EstimatedCost
+        {
+            get { return DeliveryFee + (Weight * 5); }
+        }
+
         protected override string ShipmentType
         {
             get { return "Standard Shipment"; }
@@ -24,10 +30,14 @@ namespace Session04.Practical
 
         #region Methods
 
-        // No extra fields, so the base version already prints everything needed
+        // Implements the abstract method: Tracking Code + Description + Estimated Cost
         public override void PrintShipment()
         {
-            base.PrintShipment();
+            Console.WriteLine(ShipmentType);
+            Console.WriteLine();
+            Console.WriteLine($"Tracking Code : {TrackingCode}");
+            Console.WriteLine($"Description   : {Description}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
         }
 
         #endregion

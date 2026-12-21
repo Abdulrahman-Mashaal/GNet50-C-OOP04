@@ -32,10 +32,10 @@ namespace Session04.Practical
             }
         }
 
-        // DeliveryFee + (Weight × 5) + ExtraFee
+        // Implements the abstract property: DeliveryFee + (Weight × 5) + ExtraFee
         public override decimal EstimatedCost
         {
-            get { return base.EstimatedCost + ExtraFee; }
+            get { return DeliveryFee + (Weight * 5) + ExtraFee; }
         }
 
         protected override string ShipmentType
@@ -47,12 +47,14 @@ namespace Session04.Practical
 
         #region Methods
 
-        // Base fields + Extra Fee
+        // Implements the abstract method: Tracking Code + Extra Fee + Estimated Cost
         public override void PrintShipment()
         {
-            PrintBaseDetails();
-            Console.WriteLine($"Extra Fee          : {ExtraFee} EGP");
-            Console.WriteLine($"Estimated Cost     : {EstimatedCost} EGP");
+            Console.WriteLine(ShipmentType);
+            Console.WriteLine();
+            Console.WriteLine($"Tracking Code : {TrackingCode}");
+            Console.WriteLine($"Extra Fee     : {ExtraFee} EGP");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
         }
 
         #endregion

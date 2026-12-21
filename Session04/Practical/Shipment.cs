@@ -103,12 +103,9 @@ namespace Session04.Practical
             set { _destination = value; }
         }
 
-        // Calculated on request, not stored in a field.
-        // virtual -> child classes can override it to add their own fees
-        public virtual decimal EstimatedCost
-        {
-            get { return DeliveryFee + (Weight * 5); }
-        }
+        // Abstract property: no body here, every shipment type calculates its own cost.
+        // A child class that does not override it will not compile (CS0534)
+        public abstract decimal EstimatedCost { get; }
 
         // Title printed above the shipment details; each child class overrides it
         protected virtual string ShipmentType
@@ -145,26 +142,9 @@ namespace Session04.Practical
                 UpdateWeight(newWeight + extraPackingWeight);
         }
 
-        // Prints all shipment information including the estimated cost.
-        // virtual -> child classes can override it to print their own details
-        public virtual void PrintShipment()
-        {
-            PrintBaseDetails();
-            Console.WriteLine($"Estimated Cost     : {EstimatedCost} EGP");
-        }
-
-        // Title + the fields shared by every shipment type.
-        // protected -> the child overrides reuse it instead of repeating these lines
-        protected void PrintBaseDetails()
-        {
-            Console.WriteLine(ShipmentType);
-            Console.WriteLine();
-            Console.WriteLine($"Tracking Code      : {TrackingCode}");
-            Console.WriteLine($"Description        : {Description}");
-            Console.WriteLine($"Weight             : {Weight} KG");
-            Console.WriteLine($"Delivery Fee       : {DeliveryFee} EGP");
-            Console.WriteLine($"Destination        : {Destination.GetFullAddress()}");
-        }
+        // Abstract method: no body here, every shipment type prints its own information.
+        // A child class that does not override it will not compile (CS0534)
+        public abstract void PrintShipment();
 
         #endregion
     }

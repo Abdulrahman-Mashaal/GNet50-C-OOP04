@@ -47,10 +47,10 @@ namespace Session04.Practical
             }
         }
 
-        // DeliveryFee + (Weight × 5) + CustomsFee
+        // Implements the abstract property: DeliveryFee + (Weight × 5) + CustomsFee
         public override decimal EstimatedCost
         {
-            get { return base.EstimatedCost + CustomsFee; }
+            get { return DeliveryFee + (Weight * 5) + CustomsFee; }
         }
 
         protected override string ShipmentType
@@ -62,13 +62,14 @@ namespace Session04.Practical
 
         #region Methods
 
-        // Base fields + Destination Country + Customs Fee
+        // Implements the abstract method: Tracking Code + Destination Country + Estimated Cost
         public override void PrintShipment()
         {
-            PrintBaseDetails();
-            Console.WriteLine($"Destination Country: {DestinationCountry}");
-            Console.WriteLine($"Customs Fee        : {CustomsFee} EGP");
-            Console.WriteLine($"Estimated Cost     : {EstimatedCost} EGP");
+            Console.WriteLine(ShipmentType);
+            Console.WriteLine();
+            Console.WriteLine($"Tracking Code       : {TrackingCode}");
+            Console.WriteLine($"Destination Country : {DestinationCountry}");
+            Console.WriteLine($"Estimated Cost      : {EstimatedCost} EGP");
         }
 
         // virtual -> child classes can override it with their own report
