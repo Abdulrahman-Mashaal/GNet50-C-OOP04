@@ -128,6 +128,29 @@ namespace Session04.Practical
                 Console.WriteLine("No shipments stored.");
         }
 
+        // Prints the tracking status of every stored shipment through the ITrackable interface.
+        // The declared type is the interface (fixed at compile time), but GetTrackingStatus()
+        // of the object's real type runs at runtime (dynamic binding through the interface).
+        // A shipment type that does not implement ITrackable is skipped
+        public void PrintTrackingStatuses()
+        {
+            bool isFirst = true;
+            for (int i = 0; i < _shipments.Length; i++)
+            {
+                if (_shipments[i] is not ITrackable trackable)
+                    continue;   // empty position or not trackable
+
+                if (!isFirst)
+                    Console.WriteLine();
+
+                Console.WriteLine(trackable.GetTrackingStatus());
+                isFirst = false;
+            }
+
+            if (isFirst)
+                Console.WriteLine("No trackable shipments stored.");
+        }
+
         #endregion
     }
 }
