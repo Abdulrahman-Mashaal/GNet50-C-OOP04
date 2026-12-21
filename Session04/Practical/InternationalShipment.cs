@@ -1,9 +1,9 @@
 namespace Session04.Practical
 {
     // International shipment: adds a destination country and a customs fee
-    // Inherits from the abstract Shipment class and implements the ITrackable interface.
-    // PriorityInternationalShipment inherits this implementation too
-    public class InternationalShipment : Shipment, ITrackable
+    // Inherits from the abstract Shipment class and implements the ITrackable and IInsurable interfaces.
+    // PriorityInternationalShipment inherits these implementations too
+    public class InternationalShipment : Shipment, ITrackable, IInsurable
     {
         #region Private Fields
         private string _destinationCountry;
@@ -78,6 +78,12 @@ namespace Session04.Practical
         public string GetTrackingStatus()
         {
             return $"Shipment {TrackingCode} has been Delivered.";
+        }
+
+        // Implements IInsurable: 12% of EstimatedCost
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.12m;
         }
 
         // virtual -> child classes can override it with their own report
