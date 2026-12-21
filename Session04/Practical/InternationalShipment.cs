@@ -55,7 +55,7 @@ namespace Session04.Practical
             get { return DeliveryFee + (Weight * 5) + CustomsFee; }
         }
 
-        protected override string ShipmentType
+        public override string ShipmentType
         {
             get { return "International Shipment"; }
         }

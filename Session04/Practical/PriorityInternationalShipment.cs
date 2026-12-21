@@ -16,7 +16,7 @@ namespace Session04.Practical
 
         #region Properties
 
-        protected override string ShipmentType
+        public override string ShipmentType
         {
             get { return "Priority International Shipment"; }
         }

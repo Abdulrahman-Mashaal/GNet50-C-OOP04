@@ -39,7 +39,7 @@ namespace Session04.Practical
             get { return DeliveryFee + (Weight * 5) + ExtraFee; }
         }
 
-        protected override string ShipmentType
+        public override string ShipmentType
         {
             get { return "Express Shipment"; }
         }

@@ -107,8 +107,9 @@ namespace Session04.Practical
         // A child class that does not override it will not compile (CS0534)
         public abstract decimal EstimatedCost { get; }
 
-        // Title printed above the shipment details; each child class overrides it
-        protected virtual string ShipmentType
+        // Title printed above the shipment details; each child class overrides it.
+        // public (read-only) -> DeliveryReport can show which type an insurance value belongs to
+        public virtual string ShipmentType
         {
             get { return "Shipment"; }
         }
